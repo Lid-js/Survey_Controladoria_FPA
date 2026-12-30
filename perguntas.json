@@ -1,0 +1,489 @@
+{
+  "versao": "1.0",
+  "titulo": "Autoavaliação da maturidade analítica em Controladoria e FP&A",
+  "instrucoes": "Responda ao questionário considerando a área de Controladoria e FP&A como um todo, incluídas as atividades de contabilidade e tributos. Em cada pergunta, marque a alternativa que melhor descreve a situação atual da área, e não a situação desejada. Marque a alternativa mais alta cujas condições estejam todas atendidas. Se um cargo não existir na instituição, considere a função equivalente. Se houver mais de um líder, considere a situação menos avançada. Se a pergunta não se aplicar à área, deixe-a em branco e registre o motivo.",
+  "funcoes": [
+    {
+      "id": "diretor_superintendente",
+      "nome": "Diretor ou superintendente"
+    },
+    {
+      "id": "gerente_coordenador",
+      "nome": "Gerente ou coordenador"
+    },
+    {
+      "id": "analista_especialista",
+      "nome": "Analista ou especialista"
+    }
+  ],
+  "dimensoes": [
+    {
+      "id": "organizacional",
+      "nome": "Organizacional",
+      "titulo": "Maturidade organizacional",
+      "perguntas": [
+        {
+          "id": "O1",
+          "texto": "Como a pessoa que lidera a Controladoria e o FP&A (Controller, superintendente ou diretor) se envolve na agenda de dados e análise da área?",
+          "alternativas": [
+            "Não participa do tema.",
+            "Aprova projetos isolados, quando é acionada.",
+            "Inclui a agenda no planejamento e no orçamento da área.",
+            "Além de incluí-la no planejamento, acompanha pessoalmente as metas e os resultados.",
+            "Além de planejar e acompanhar, usa as análises em suas próprias decisões e incentiva outras pessoas a usá-las."
+          ]
+        },
+        {
+          "id": "O2",
+          "texto": "Até que alçada da Controladoria e do FP&A há responsabilidade formal pela agenda de dados e análise?",
+          "alternativas": [
+            "Não há responsável definido em nenhuma alçada.",
+            "Analistas da equipe conduzem iniciativas sem atribuição formal.",
+            "A coordenação responde formalmente pelas iniciativas da equipe.",
+            "Além da coordenação, a gerência responde por prazos e metas da agenda.",
+            "Além da coordenação e da gerência, a superintendência ou diretoria tem a agenda entre suas atribuições formais."
+          ]
+        },
+        {
+          "id": "O3",
+          "texto": "Como as iniciativas de dados e análise da Controladoria e do FP&A são planejadas?",
+          "alternativas": [
+            "Surgem conforme a demanda, sem planejamento.",
+            "Constam de uma lista de projetos, sem prazo nem recursos definidos.",
+            "Têm prazo e recursos definidos no plano anual da área.",
+            "Além de prazo e recursos, têm metas revistas ao longo do ano.",
+            "Além de prazo, recursos e metas, seguem as prioridades do planejamento estratégico do banco."
+          ]
+        },
+        {
+          "id": "O4",
+          "texto": "Como a Controladoria e o FP&A acompanham os ganhos de suas iniciativas de dados e análise? São exemplos de ganho as horas poupadas e os erros evitados.",
+          "alternativas": [
+            "Não acompanham.",
+            "Há relatos informais de quem usa as soluções.",
+            "Os ganhos são estimados e registrados.",
+            "Além disso, são medidos em comparação com a situação anterior e comunicados à liderança.",
+            "Além disso, orientam a escolha das próximas iniciativas."
+          ]
+        },
+        {
+          "id": "O5",
+          "texto": "Qual é o nível de dedicação a dados e tecnologia na própria equipe da Controladoria e do FP&A? Não considere a área de tecnologia do banco.",
+          "alternativas": [
+            "Nenhum, pois tudo depende da área de tecnologia do banco.",
+            "Pessoas da equipe atuam no tema em tempo parcial, junto com outras rotinas.",
+            "Há uma pessoa com dedicação integral.",
+            "Há um time com dedicação integral, de duas ou mais pessoas.",
+            "Além do time com dedicação integral, há atuação em alinhamento com o time corporativo de tecnologia da informação."
+          ]
+        },
+        {
+          "id": "O6",
+          "texto": "Com que frequência a diretoria do banco usa em suas decisões os painéis, as projeções e os modelos da Controladoria e do FP&A? Considere os últimos doze meses.",
+          "alternativas": [
+            "Nunca ou quase nunca.",
+            "Raramente.",
+            "Às vezes.",
+            "Com frequência.",
+            "Sempre ou quase sempre."
+          ]
+        },
+        {
+          "id": "O7",
+          "texto": "Qual é a competência em dados mais avançada da equipe da Controladoria e do FP&A? Considere também se ela depende de uma só pessoa.",
+          "alternativas": [
+            "Uso de planilhas.",
+            "Análise de dados, com consultas a bases e painéis.",
+            "Engenharia de dados, com programação para automatizar rotinas.",
+            "Ciência de dados, com modelos estatísticos ou preditivos.",
+            "Ciência de dados, sem depender de uma única pessoa."
+          ]
+        },
+        {
+          "id": "O8",
+          "texto": "Como é organizada a capacitação da equipe da Controladoria e do FP&A em dados e tecnologia?",
+          "alternativas": [
+            "Não há ações de capacitação.",
+            "Há cursos esporádicos, sem ligação com as necessidades da área.",
+            "Há um plano de capacitação baseado nas lacunas da equipe.",
+            "Além do plano, há tempo de trabalho reservado para a capacitação.",
+            "Além do plano e do tempo reservado, o aprendizado é aplicado em iniciativas da área."
+          ]
+        },
+        {
+          "id": "O9",
+          "texto": "Como quem precisa das informações da Controladoria e do FP&A consegue acessá-las?",
+          "alternativas": [
+            "Precisa pedir à equipe a cada necessidade.",
+            "Recebe relatórios ou painéis em datas definidas.",
+            "Consulta painéis por autoatendimento, em ambientes separados.",
+            "Consulta os painéis por autoatendimento, em um único ambiente.",
+            "Além do ambiente único, encontra a definição, a origem e a data de atualização de cada métrica."
+          ]
+        },
+        {
+          "id": "O10",
+          "texto": "Com que frequência se questiona, nas reuniões de resultado do banco, se os números da Controladoria e do FP&A estão corretos? Considere os últimos doze meses.",
+          "alternativas": [
+            "Sempre ou quase sempre.",
+            "Com frequência.",
+            "Às vezes.",
+            "Raramente.",
+            "Nunca ou quase nunca."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infraestrutura",
+      "nome": "Infraestrutura de dados",
+      "titulo": "Maturidade da infraestrutura de dados",
+      "perguntas": [
+        {
+          "id": "I1",
+          "texto": "Que tipos de dados a Controladoria e o FP&A utilizam em suas análises?",
+          "alternativas": [
+            "Apenas planilhas e relatórios da própria área.",
+            "Tabelas extraídas dos sistemas do banco.",
+            "Tabelas dos sistemas do banco e de fontes externas.",
+            "Além das tabelas, arquivos digitais padronizados, como XML.",
+            "Além das tabelas e dos arquivos padronizados, textos e documentos."
+          ]
+        },
+        {
+          "id": "I2",
+          "texto": "Como a equipe da Controladoria e do FP&A acessa os dados dos sistemas do banco?",
+          "alternativas": [
+            "Depende de arquivos enviados por outras áreas.",
+            "Pede extrações à área de tecnologia.",
+            "Acessa diretamente parte dos dados de que precisa.",
+            "Acessa diretamente todos os dados de que precisa.",
+            "Além do acesso direto, consulta um catálogo com a origem e a definição dos dados."
+          ]
+        },
+        {
+          "id": "I3",
+          "texto": "Qual é o nível de integração entre as bases de dados de contabilidade, tributos, controladoria gerencial e FP&A?",
+          "alternativas": [
+            "Não há integração.",
+            "Os dados são trocados por arquivos, quando necessário.",
+            "As bases seguem os mesmos códigos e definições, alinhados ao plano contábil do Banco Central.",
+            "Além dos códigos e definições comuns, as bases são conciliadas periodicamente, com trabalho manual.",
+            "Além dos códigos e definições comuns, as bases são conciliadas periodicamente, de forma automatizada."
+          ]
+        },
+        {
+          "id": "I4",
+          "texto": "Onde ficam guardados os dados que a Controladoria e o FP&A usam em suas análises? Considere a forma predominante.",
+          "alternativas": [
+            "Em planilhas e arquivos nos computadores da equipe.",
+            "Em planilhas e arquivos em pastas compartilhadas.",
+            "Em um banco de dados da área, sem engenharia de dados estruturada.",
+            "Em um ambiente de dados corporativo, com engenharia de dados feita pela área de tecnologia do banco ou por unidade da própria Controladoria e FP&A.",
+            "Além do ambiente corporativo com engenharia de dados, a área tem espaço próprio nele para análise e ciência de dados."
+          ]
+        },
+        {
+          "id": "I5",
+          "texto": "Como são feitas as cargas de dados usadas pela Controladoria e pelo FP&A? Considere os dados usados no fechamento, no orçamento e nos relatórios à diretoria.",
+          "alternativas": [
+            "De forma manual, quando surge a necessidade.",
+            "De forma manual, em datas definidas.",
+            "De forma automática, para parte dos dados.",
+            "De forma automática, para todos os dados principais.",
+            "De forma automática, para todos os dados principais, com aviso à equipe em caso de falha."
+          ]
+        },
+        {
+          "id": "I6",
+          "texto": "Como são identificados e tratados os erros nos dados que chegam à Controladoria e ao FP&A? Considere a forma predominante.",
+          "alternativas": [
+            "Quem recebe o relatório pronto percebe o erro.",
+            "A equipe percebe o erro em conferência visual e ajusta o dado.",
+            "A equipe segue um roteiro de conferência e ajusta o dado.",
+            "Regras automáticas apontam o erro, e a equipe ajusta o dado.",
+            "Regras automáticas apontam o erro, e a correção é feita no sistema de origem."
+          ]
+        },
+        {
+          "id": "I7",
+          "texto": "Até onde é possível rastrear um número apresentado pela Controladoria e pelo FP&A? Considere os números realizados, e não as projeções.",
+          "alternativas": [
+            "Depende de quem elaborou o número.",
+            "Até a planilha ou o relatório de onde ele saiu.",
+            "Até a base de dados usada no cálculo.",
+            "Até o saldo da conta contábil.",
+            "Até o contrato ou o documento que formou o saldo."
+          ]
+        },
+        {
+          "id": "I8",
+          "texto": "Em quanto tempo a Controladoria e o FP&A costumam atender a um pedido de dados fora da rotina, feito pela diretoria ou pelo Banco Central? Considere pedidos sobre dados que o banco já possui.",
+          "alternativas": [
+            "Em mais de uma semana.",
+            "Em até uma semana.",
+            "Em até três dias úteis.",
+            "Até o dia útil seguinte.",
+            "Até o dia útil seguinte, inclusive em períodos de fechamento ou de crise."
+          ]
+        },
+        {
+          "id": "I9",
+          "texto": "Qual é o nível de automação dos lançamentos, das conciliações e dos fechamentos contábil, tributário e gerencial?",
+          "alternativas": [
+            "Quase tudo é manual.",
+            "Os lançamentos recorrentes são automáticos.",
+            "Os lançamentos recorrentes e uma pequena parte das conciliações são automáticos.",
+            "Os lançamentos recorrentes e a maior parte das conciliações são automáticos.",
+            "Os lançamentos, as conciliações e os três fechamentos são automáticos, com ação manual só em exceções."
+          ]
+        },
+        {
+          "id": "I10",
+          "texto": "Qual é o maior nível de detalhe dos dados financeiros e de risco disponíveis para a Controladoria e o FP&A?",
+          "alternativas": [
+            "Apenas o total do banco, sem abertura por unidade ou segmento.",
+            "Por unidade ou segmento.",
+            "Por produto ou carteira de crédito.",
+            "Por contrato.",
+            "Por contrato, com histórico comparável de vários anos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analitica",
+      "nome": "Analítica",
+      "titulo": "Maturidade analítica",
+      "perguntas": [
+        {
+          "id": "A1",
+          "texto": "Qual é a forma mais avançada de análise usada de modo recorrente pela Controladoria e pelo FP&A?",
+          "alternativas": [
+            "Cálculos em planilhas.",
+            "Relatórios e painéis.",
+            "Modelos com regras definidas, que repetem o mesmo cálculo a cada período.",
+            "Modelos estatísticos ou preditivos.",
+            "Modelos estatísticos ou preditivos, com simulação de vários resultados possíveis."
+          ]
+        },
+        {
+          "id": "A2",
+          "texto": "Quando o resultado do banco varia, até onde a Controladoria e o FP&A conseguem explicar a variação? Considere o que é feito de modo recorrente.",
+          "alternativas": [
+            "Informam quanto variou.",
+            "Indicam as contas, os produtos ou as unidades que mais variaram.",
+            "Além disso, separam o efeito do volume e o efeito das taxas.",
+            "Além disso, separam o que veio de decisões do banco e o que veio do cenário econômico.",
+            "Além disso, estimam o efeito dessas causas nos próximos resultados."
+          ]
+        },
+        {
+          "id": "A3",
+          "texto": "Antes de analisar, a equipe da Controladoria e do FP&A define com clareza a pergunta a responder e escolhe a técnica de acordo com ela.",
+          "alternativas": [
+            "Discordo totalmente.",
+            "Discordo.",
+            "Neutro, nem concordo nem discordo.",
+            "Concordo.",
+            "Concordo totalmente."
+          ]
+        },
+        {
+          "id": "A4",
+          "texto": "Até que ponto a Controladoria e o FP&A usam modelos estatísticos ou preditivos em suas rotinas? Considere rotinas como orçamento, projeções, provisões e apuração de tributos.",
+          "alternativas": [
+            "Não há modelos desse tipo.",
+            "Há modelos em teste, ainda sem uso nas rotinas.",
+            "Há modelos em uso em uma rotina.",
+            "Há modelos em uso em várias rotinas.",
+            "Há modelos em uso em várias rotinas, executados de forma automática nos sistemas do banco."
+          ]
+        },
+        {
+          "id": "A5",
+          "texto": "Como a Controladoria e o FP&A acompanham o desempenho de suas projeções e de seus modelos?",
+          "alternativas": [
+            "Não acompanham.",
+            "Comparam o projetado com o realizado apenas quando a diferença chama atenção.",
+            "Comparam o projetado com o realizado em datas definidas.",
+            "Além disso, investigam a causa das diferenças.",
+            "Além disso, revisam as projeções e os modelos com base no que aprenderam."
+          ]
+        },
+        {
+          "id": "A6",
+          "texto": "Como a Controladoria e o FP&A usam inteligência artificial em suas análises? Considere ferramentas como assistentes de texto e de código. Os modelos estatísticos ou preditivos são tratados na A4.",
+          "alternativas": [
+            "Não usam.",
+            "Algumas pessoas usam por iniciativa própria.",
+            "A equipe usa ferramentas autorizadas pelo banco em tarefas de apoio, como resumir textos e escrever códigos.",
+            "Além disso, usa essas ferramentas para analisar dados da área, com conferência dos resultados.",
+            "Além disso, o uso faz parte das rotinas da área, com regras definidas de conferência."
+          ]
+        },
+        {
+          "id": "A7",
+          "texto": "Como os cenários de juros e de atividade econômica entram no orçamento e nas projeções do resultado? Considere indicadores como a Selic e o PIB.",
+          "alternativas": [
+            "Não são considerados.",
+            "Entram em um cenário único.",
+            "Entram em mais de um cenário, com efeito no resultado estimado pela experiência da equipe.",
+            "Entram em mais de um cenário, com efeito no resultado estimado por modelos ou dados históricos.",
+            "Além disso, os cenários e as projeções são atualizados ao longo do ano, quando a economia muda."
+          ]
+        },
+        {
+          "id": "A8",
+          "texto": "Como a Controladoria e o FP&A constroem as projeções do resultado e do balanço? Considere as projeções feitas de modo recorrente.",
+          "alternativas": [
+            "Não projetam ou aplicam um percentual sobre os valores do período anterior.",
+            "Usam premissas próprias para cada uma das principais linhas do resultado.",
+            "Além disso, calculam a margem financeira a partir dos volumes e das taxas projetados.",
+            "Além disso, projetam o balanço ligado ao resultado, de modo que uma mudança em um altera o outro, para três anos ou mais.",
+            "Além disso, fazem essa projeção por segmento ou unidade de negócio."
+          ]
+        },
+        {
+          "id": "A9",
+          "texto": "Como a Controladoria e o FP&A projetam o lucro tributável e os tributos sobre o lucro? Considere o IRPJ e a CSLL.",
+          "alternativas": [
+            "Não projetam.",
+            "Aplicam um percentual fixo sobre o lucro projetado.",
+            "Projetam o lucro tributável de um exercício, com as adições e exclusões relevantes.",
+            "Além disso, conectam essa projeção ao orçamento corporativo e a estendem para mais de um exercício, com a realização dos ativos fiscais diferidos.",
+            "Além disso, simulam o efeito tributário das decisões do banco antes que sejam tomadas."
+          ]
+        },
+        {
+          "id": "A10",
+          "texto": "Como a Controladoria e o FP&A medem a rentabilidade de modo recorrente? O retorno ajustado ao risco pode seguir o método adotado pelo banco.",
+          "alternativas": [
+            "Apenas pelo ROE do banco como um todo.",
+            "Além disso, por segmento ou unidade de negócio, sem ajuste ao risco.",
+            "Além disso, pelo retorno ajustado ao risco do banco como um todo.",
+            "Além disso, pelo retorno ajustado ao risco de cada segmento ou unidade de negócio.",
+            "Além disso, pelo retorno ajustado ao risco de cada carteira de crédito."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "governanca",
+      "nome": "Governança",
+      "titulo": "Maturidade da governança",
+      "perguntas": [
+        {
+          "id": "G1",
+          "texto": "Qual é a situação da política de governança de dados na Controladoria e no FP&A? Considere as regras sobre qualidade, uso e proteção dos dados, inclusive as definidas para todo o banco.",
+          "alternativas": [
+            "Não há política nem regras definidas.",
+            "Há regras informais, conhecidas por parte da equipe.",
+            "Há uma política escrita e aprovada, divulgada à equipe.",
+            "Além disso, a política é seguida nas rotinas da área.",
+            "Além disso, o cumprimento é verificado e a política é revisada periodicamente."
+          ]
+        },
+        {
+          "id": "G2",
+          "texto": "Como são definidas as métricas usadas pela Controladoria e pelo FP&A? Considere métricas como ROE, margem financeira e índice de eficiência.",
+          "alternativas": [
+            "Cada equipe calcula do seu jeito.",
+            "Algumas métricas têm cálculo combinado entre as equipes, sem registro.",
+            "Há um dicionário com as principais métricas.",
+            "Há um dicionário com todas as métricas apresentadas à diretoria.",
+            "Além disso, cada métrica tem um responsável, e as mudanças são aprovadas e registradas."
+          ]
+        },
+        {
+          "id": "G3",
+          "texto": "Como são validados os modelos usados pela Controladoria e pelo FP&A? Considere também os modelos em planilha, como os de orçamento e de rentabilidade. A validação verifica os dados, os cálculos e se o resultado pode ser explicado.",
+          "alternativas": [
+            "Não são validados.",
+            "Quem criou o modelo confere o próprio trabalho.",
+            "Outra pessoa da equipe confere o modelo antes do uso.",
+            "Uma equipe independente valida os principais modelos antes do uso.",
+            "Além disso, os modelos são validados de novo periodicamente, com registro das versões."
+          ]
+        },
+        {
+          "id": "G4",
+          "texto": "Quem responde pela qualidade dos dados usados pela Controladoria e pelo FP&A? Considere como dados principais os usados no fechamento, no orçamento e nos relatórios à diretoria e ao Banco Central.",
+          "alternativas": [
+            "Não há responsáveis definidos.",
+            "A responsabilidade é vista como sendo só da área de tecnologia.",
+            "Há responsáveis na própria área para parte dos dados.",
+            "Há responsáveis na própria área para todos os dados principais, com atribuições formais.",
+            "Além disso, eles participam de um grupo do banco que decide sobre a governança de dados."
+          ]
+        },
+        {
+          "id": "G5",
+          "texto": "Como é controlado o acesso aos dados sigilosos usados pela Controladoria e pelo FP&A? Considere dados de clientes, dados de empregados e resultados ainda não divulgados, inclusive em planilhas e pastas da área.",
+          "alternativas": [
+            "Não há controle específico.",
+            "O acesso é liberado caso a caso, sem critério definido.",
+            "O acesso segue a função de cada pessoa.",
+            "Além disso, os acessos são revistos periodicamente e retirados quando a pessoa muda de função.",
+            "Além disso, as consultas são registradas e monitoradas."
+          ]
+        },
+        {
+          "id": "G6",
+          "texto": "Na maioria das vezes, como os dados da Controladoria e do FP&A são protegidos contra alterações indevidas? Considere lançamentos, ajustes de fechamento, orçamento e relatórios.",
+          "alternativas": [
+            "Qualquer pessoa com acesso ao arquivo pode alterar os dados.",
+            "Há uma combinação informal sobre quem pode alterar.",
+            "Só pessoas autorizadas conseguem alterar.",
+            "Além disso, fica registrado quem alterou, o que mudou e quando.",
+            "Além disso, a alteração precisa da aprovação de outra pessoa."
+          ]
+        },
+        {
+          "id": "G7",
+          "texto": "Na maioria das vezes, como são conferidas as informações antes do envio ao Banco Central? Considere as informações preparadas pela Controladoria e pelo FP&A.",
+          "alternativas": [
+            "Quem prepara a informação envia sem outra conferência.",
+            "Outra pessoa confere, sem roteiro definido.",
+            "A conferência segue um roteiro e inclui a conciliação com os números contábeis.",
+            "Além disso, testes automáticos apontam erros antes do envio.",
+            "Além disso, a causa de cada erro é registrada e acompanhada até a solução."
+          ]
+        },
+        {
+          "id": "G8",
+          "texto": "Como são os controles internos da Controladoria e do FP&A? Considere as rotinas de fechamento contábil, tributário e gerencial e de orçamento. São exemplos de controle as conferências, as aprovações e as conciliações.",
+          "alternativas": [
+            "Dependem de cada pessoa, sem registro.",
+            "Estão documentados para parte das rotinas.",
+            "Estão documentados para todas as rotinas principais, com execução quase sempre manual.",
+            "Estão documentados para todas as rotinas principais, com execução quase sempre automática.",
+            "Além disso, são testados periodicamente, e as falhas encontradas são corrigidas."
+          ]
+        },
+        {
+          "id": "G9",
+          "texto": "Na maioria das vezes, como são registradas e aprovadas as premissas do orçamento e as regras de rateio de custos e receitas? São exemplos de premissa a inflação, o crescimento das carteiras e o reajuste salarial. É exemplo de rateio a divisão das despesas administrativas entre os produtos.",
+          "alternativas": [
+            "Ficam com quem faz o cálculo, sem registro.",
+            "São registradas em parte.",
+            "São registradas por completo.",
+            "Além disso, são discutidas com as áreas envolvidas e aprovadas antes do uso.",
+            "Além disso, são revisadas periodicamente, com registro do que mudou e do motivo."
+          ]
+        },
+        {
+          "id": "G10",
+          "texto": "Como são controlados os prazos do fechamento e das obrigações contábeis, tributárias e regulatórias? Considere os fechamentos contábil, tributário e gerencial e as entregas à Receita Federal e ao Banco Central.",
+          "alternativas": [
+            "Não há cronograma.",
+            "Há cronograma para parte das atividades.",
+            "Há cronograma para todas as atividades principais, com responsáveis e prazos.",
+            "Além disso, o andamento é acompanhado, com aviso antes do vencimento.",
+            "Além disso, as causas dos atrasos são analisadas para que não se repitam."
+          ]
+        }
+      ]
+    }
+  ]
+}
