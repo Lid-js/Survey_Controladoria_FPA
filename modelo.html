@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autoavaliação da maturidade analítica</title>
+<style>
+:root{--tinta:#1D2529;--suave:#5B686E;--linha:#D5DCDF;--fundo:#F1F4F5;--cor:#1F4E5F;--marca:#B4441F}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;margin:22px 0 14px;text-wrap:balance}
+h1:focus{outline:none}
+.etapa{font-size:.9rem;color:var(--suave)}
+.trilho{height:7px;background:var(--fundo);border-radius:4px;margin-top:6px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--cor)}
+.aviso{background:var(--fundo);border-left:4px solid var(--cor);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+fieldset{border:1px solid var(--linha);border-radius:8px;padding:16px 18px 12px;margin:0 0 16px;min-width:0}
+legend{float:left;width:100%;font-weight:600;padding:0;margin-bottom:8px}
+legend+*{clear:both}
+label.op{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:6px;cursor:pointer}
+label.op:hover{background:var(--fundo)}
+label.op:has(input:checked){background:#E3ECEF}
+input[type=radio]{margin:5px 0 0;width:16px;height:16px;flex:none;accent-color:var(--cor)}
+.na{color:var(--suave)}
+.motivo{display:block;margin:8px 8px 6px;font-size:.95rem}
+.motivo input{display:block;width:100%;font:inherit;padding:8px 10px;border:1px solid #8C999F;border-radius:6px;margin-top:4px}
+.botoes{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;flex:1 1 180px;min-height:46px;padding:9px 16px;border-radius:7px;border:1px solid #8C999F;background:#fff;color:var(--tinta);cursor:pointer}
+button.p{background:var(--cor);border-color:var(--cor);color:#fff}
+button:disabled{background:var(--fundo);border-color:var(--linha);color:#6B787E;cursor:not-allowed}
+:focus-visible{outline:3px solid #E0A030;outline-offset:2px}
+.rev{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--linha);padding:12px 0}
+.rev div{flex:1}.rev button{flex:0 0 90px;min-height:40px}
+.falta{color:#9A3412}
+.geral{display:flex;gap:40px;flex-wrap:wrap;margin:10px 0 24px}
+.geral span{display:block;color:var(--suave);font-size:.92rem}.geral strong{font-size:1.9rem;font-weight:600}
+.dim{margin:0 0 20px}
+.dim p{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px}
+.barra{position:relative;display:flex;height:22px}
+.barra i{height:100%}
+.ponto{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--marca);border:2px solid #fff;transform:translate(-50%,-50%)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;margin:0 0 24px;padding:0;list-style:none}
+.legenda i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+footer{color:var(--suave);font-size:.86rem;border-top:1px solid var(--linha);margin-top:34px;padding-top:14px}
+.barra i,.ponto,.legenda i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@media print{.botoes{display:none}main{padding:0}}
+</style>
+</head>
+<body>
+<main id="tela"></main>
+<noscript><p style="padding:20px">Ative o JavaScript para responder ao questionário.</p></noscript>
+<script id="dados" type="application/json">/*DADOS*/</script>
+<script>
+"use strict";
+const Q = JSON.parse(document.getElementById("dados").textContent);
+const D = Q.dimensoes, N = D.length, CONFERENCIA = N + 1, RESULTADO = N + 2;
+const ESTAGIOS = ["Inicial", "Emergente", "Estabelecido", "Maduro", "Avançado"];
+const CORES = ["#E3E9EB", "#C5D2D6", "#A3B8BF", "#7E9BA5", "#5A7E8A"];
+const LIM_DIM = [7.5, 12.5, 17.5, 22.5], LIM_GERAL = [30, 50, 70, 90];
+const NA = 0;                                   // "Não se aplica à área"
+let etapa = 0, funcao = null, resp = {}, motivos = {};
+
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const num = x => x.toFixed(1).replace(".", ",").replace(",0", "");
+const estagio = (p, lim) => ESTAGIOS[lim.filter(x => Math.round(p * 1e9) / 1e9 >= x).length];
+
+// Dimensão = média das respostas x 5. "Não se aplica" fica fora da média.
+function calcular(r) {
+  const dims = D.map(d => {
+    const v = d.perguntas.map(p => r[p.id]).filter(x => x >= 1 && x <= 5);
+    const pontos = v.length ? 5 * v.reduce((a, b) => a + b, 0) / v.length : null;
+    return {nome: d.nome, pontos, estagio: pontos === null ? null : estagio(pontos, LIM_DIM), n: v.length};
+  });
+  const geral = dims.some(d => d.pontos === null) ? null : dims.reduce((a, d) => a + d.pontos, 0);
+  return {dims, geral, estagio: geral === null ? null : estagio(geral, LIM_GERAL)};
+}
+function pendencias(d) {
+  return {
+    resposta: d.perguntas.filter(p => resp[p.id] === undefined).map(p => p.id),
+    motivo: d.perguntas.filter(p => resp[p.id] === NA && !(motivos[p.id] || "").trim()).map(p => p.id)
+  };
+}
+const nomes = ["Início", ...D.map(d => d.nome), "Conferência", "Resultado"];
+const topo = () => `<div class="etapa">Etapa ${etapa + 1} de ${nomes.length} – ${esc(nomes[etapa])}</div>
+  <div class="trilho"><i style="width:${100 * etapa / RESULTADO}%"></i></div>`;
+const rodape = `<footer>Questionário do Apêndice A da tese de Lidiano de Jesus Santos (Fucape). Parte das perguntas é adaptada
+  do questionário de maturidade analítica do TDWI (2023). Instrumento ainda não validado. O resultado não serve para
+  comparar instituições.</footer>`;
+const opcao = (nome, valor, texto, marcada, classe = "") => `<label class="op ${classe}"><input type="radio"
+  name="${nome}" value="${valor}" ${marcada ? "checked" : ""}><span>${esc(texto)}</span></label>`;
+
+function inicio() {
+  const texto = Q.instrucoes.replace("deixe-a em branco e registre o motivo",
+    "marque “Não se aplica à área” e registre o motivo");
+  return `<h1 tabindex="-1">${esc(Q.titulo)}</h1><p>${esc(texto)}</p>
+    <p class="aviso">São 40 perguntas em quatro dimensões. Suas respostas não são gravadas nem enviadas. Elas ficam só
+    nesta página e se perdem quando você a fecha.</p>
+    <fieldset><legend>Função do respondente</legend>
+    <div>${Q.funcoes.map(f => opcao("funcao", f.id, f.nome, funcao === f.id)).join("")}</div></fieldset>
+    <div class="botoes"><button class="p" data-ir="1" id="comecar" ${funcao ? "" : "disabled"}>Começar</button></div>`;
+}
+const campoMotivo = id => `<label class="motivo">Por que a pergunta não se aplica?
+  <input data-motivo="${id}" maxlength="300" value="${esc(motivos[id] || "")}"></label>`;
+function dimensao(d) {
+  return `<h1 tabindex="-1">${esc(d.titulo)}</h1>` + d.perguntas.map(p => `<fieldset>
+    <legend>${p.id}. ${esc(p.texto)}</legend>
+    <div>${p.alternativas.map((a, i) => opcao(p.id, i + 1, `${i + 1} – ${a}`, resp[p.id] === i + 1)).join("")}
+    ${opcao(p.id, NA, "Não se aplica à área", resp[p.id] === NA, "na")}</div>
+    <div id="m_${p.id}">${resp[p.id] === NA ? campoMotivo(p.id) : ""}</div></fieldset>`).join("") +
+    `<div class="etapa" id="conta" aria-live="polite"></div>
+    <div class="botoes"><button data-ir="${etapa - 1}">Voltar</button>
+    <button class="p" data-ir="${etapa + 1}">Continuar</button></div>`;
+}
+function conferencia() {
+  let completo = !!funcao;
+  const linhas = D.map((d, i) => {
+    const f = pendencias(d), t = [];
+    if (f.resposta.length) t.push("sem resposta em " + f.resposta.join(", "));
+    if (f.motivo.length) t.push("falta o motivo em " + f.motivo.join(", "));
+    if (t.length) completo = false;
+    return `<div class="rev"><div><strong>${esc(d.nome)}</strong><br>
+      <span class="${t.length ? "falta" : ""}">${t.length ? t.join(" e ") : "completa"}</span></div>
+      <button data-ir="${i + 1}" aria-label="Rever ${esc(d.nome)}">Rever</button></div>`;
+  }).join("");
+  return `<h1 tabindex="-1">Conferência</h1>${linhas}
+    ${completo ? "" : "<p>Complete as perguntas pendentes para ver o resultado.</p>"}
+    <div class="botoes"><button data-ir="${N}">Voltar</button>
+    <button class="p" data-ir="${RESULTADO}" ${completo ? "" : "disabled"}>Ver o resultado</button></div>`;
+}
+function resultado() {
+  const r = calcular(resp), lim = [0, ...LIM_DIM, 25];
+  const faixas = ESTAGIOS.map((e, i) => `<i style="width:${4 * (lim[i + 1] - lim[i])}%;background:${CORES[i]}"></i>`).join("");
+  return `<h1 tabindex="-1">Resultado</h1>` +
+    (r.geral === null ? `<p class="aviso">A pontuação geral não foi calculada, porque uma dimensão não teve nenhuma
+      pergunta aplicável.</p>` : `<div class="geral"><div><span>Pontuação geral</span><strong>${num(r.geral)} de 100</strong></div>
+      <div><span>Estágio geral</span><strong>${r.estagio}</strong></div></div>`) +
+    r.dims.map(d => `<div class="dim"><p><strong>${esc(d.nome)}</strong>
+      <span>${d.pontos === null ? "sem pontuação" : `${num(d.pontos)} de 25 – ${d.estagio}`}</span></p>
+      <div class="barra" aria-hidden="true">${faixas}${d.pontos === null ? "" :
+        `<b class="ponto" style="left:${4 * d.pontos}%"></b>`}</div></div>`).join("") +
+    `<ul class="legenda">${ESTAGIOS.map((e, i) => `<li><i style="background:${CORES[i]}"></i>${e}</li>`).join("")}</ul>
+    <p>A pontuação geral resume o resultado, mas a leitura principal é por dimensão, porque o total pode esconder
+    diferenças entre elas. Discuta o resultado com os gestores da área, com apoio da matriz do Quadro 2 do Artigo 4.</p>
+    <div class="botoes"><button data-ir="${CONFERENCIA}">Rever respostas</button>
+    <button id="imprimir">Imprimir ou salvar em PDF</button><button id="novo">Responder de novo</button></div>`;
+}
+function contar() {
+  const c = document.getElementById("conta");
+  if (!c) return;
+  const d = D[etapa - 1];
+  c.textContent = `${d.perguntas.length - pendencias(d).resposta.length} de ${d.perguntas.length} perguntas respondidas nesta dimensão`;
+}
+const tela = document.getElementById("tela");
+function mostrar(focar = true) {
+  tela.innerHTML = topo() + (etapa === 0 ? inicio() : etapa <= N ? dimensao(D[etapa - 1])
+    : etapa === CONFERENCIA ? conferencia() : resultado()) + rodape;
+  contar();
+  window.scrollTo(0, 0);
+  if (focar) tela.querySelector("h1").focus({preventScroll: true});
+}
+tela.addEventListener("change", e => {
+  const x = e.target;
+  if (x.type !== "radio") return;
+  if (x.name === "funcao") { funcao = x.value; document.getElementById("comecar").disabled = false; return; }
+  resp[x.name] = Number(x.value);
+  if (resp[x.name] !== NA) delete motivos[x.name];
+  document.getElementById("m_" + x.name).innerHTML = resp[x.name] === NA ? campoMotivo(x.name) : "";
+  contar();
+});
+tela.addEventListener("input", e => { if (e.target.dataset.motivo) motivos[e.target.dataset.motivo] = e.target.value; });
+tela.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "imprimir") return window.print();
+  if (b.id === "novo") { etapa = 0; funcao = null; resp = {}; motivos = {}; return mostrar(); }
+  etapa = Number(b.dataset.ir);
+  mostrar();
+});
+window.addEventListener("beforeunload", e => { if (Object.keys(resp).length && etapa !== RESULTADO) e.preventDefault(); });
+mostrar(false);
+</script>
+</body>
+</html>

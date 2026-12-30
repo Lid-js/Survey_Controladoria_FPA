@@ -117,3 +117,8 @@ def test_resultado_com_dimensao_sem_pontuacao(tmp_path, monkeypatch):
                                            motivos_em_branco=dict.fromkeys(ids, "não há"))
     at.run()
     assert not at.exception and not at.metric and "não foi calculada" in at.warning[0].value
+
+
+def test_index_html_atualizado():
+    from gerar_html import PASTA, montar
+    assert (PASTA / "index.html").read_text(encoding="utf-8") == montar(), "rode: python gerar_html.py"

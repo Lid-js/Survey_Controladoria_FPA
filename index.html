@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autoavaliação da maturidade analítica</title>
+<style>
+:root{--tinta:#1D2529;--suave:#5B686E;--linha:#D5DCDF;--fundo:#F1F4F5;--cor:#1F4E5F;--marca:#B4441F}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;margin:22px 0 14px;text-wrap:balance}
+h1:focus{outline:none}
+.etapa{font-size:.9rem;color:var(--suave)}
+.trilho{height:7px;background:var(--fundo);border-radius:4px;margin-top:6px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--cor)}
+.aviso{background:var(--fundo);border-left:4px solid var(--cor);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+fieldset{border:1px solid var(--linha);border-radius:8px;padding:16px 18px 12px;margin:0 0 16px;min-width:0}
+legend{float:left;width:100%;font-weight:600;padding:0;margin-bottom:8px}
+legend+*{clear:both}
+label.op{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:6px;cursor:pointer}
+label.op:hover{background:var(--fundo)}
+label.op:has(input:checked){background:#E3ECEF}
+input[type=radio]{margin:5px 0 0;width:16px;height:16px;flex:none;accent-color:var(--cor)}
+.na{color:var(--suave)}
+.motivo{display:block;margin:8px 8px 6px;font-size:.95rem}
+.motivo input{display:block;width:100%;font:inherit;padding:8px 10px;border:1px solid #8C999F;border-radius:6px;margin-top:4px}
+.botoes{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;flex:1 1 180px;min-height:46px;padding:9px 16px;border-radius:7px;border:1px solid #8C999F;background:#fff;color:var(--tinta);cursor:pointer}
+button.p{background:var(--cor);border-color:var(--cor);color:#fff}
+button:disabled{background:var(--fundo);border-color:var(--linha);color:#6B787E;cursor:not-allowed}
+:focus-visible{outline:3px solid #E0A030;outline-offset:2px}
+.rev{display:flex;gap:14px;align-items:center;border-bottom:1px solid var(--linha);padding:12px 0}
+.rev div{flex:1}.rev button{flex:0 0 90px;min-height:40px}
+.falta{color:#9A3412}
+.geral{display:flex;gap:40px;flex-wrap:wrap;margin:10px 0 24px}
+.geral span{display:block;color:var(--suave);font-size:.92rem}.geral strong{font-size:1.9rem;font-weight:600}
+.dim{margin:0 0 20px}
+.dim p{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px}
+.barra{position:relative;display:flex;height:22px}
+.barra i{height:100%}
+.ponto{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--marca);border:2px solid #fff;transform:translate(-50%,-50%)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;margin:0 0 24px;padding:0;list-style:none}
+.legenda i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
+footer{color:var(--suave);font-size:.86rem;border-top:1px solid var(--linha);margin-top:34px;padding-top:14px}
+.barra i,.ponto,.legenda i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+@media print{.botoes{display:none}main{padding:0}}
+</style>
+</head>
+<body>
+<main id="tela"></main>
+<noscript><p style="padding:20px">Ative o JavaScript para responder ao questionário.</p></noscript>
+<script id="dados" type="application/json">{"versao": "1.0", "titulo": "Autoavaliação da maturidade analítica em Controladoria e FP&A", "instrucoes": "Responda ao questionário considerando a área de Controladoria e FP&A como um todo, incluídas as atividades de contabilidade e tributos. Em cada pergunta, marque a alternativa que melhor descreve a situação atual da área, e não a situação desejada. Marque a alternativa mais alta cujas condições estejam todas atendidas. Se um cargo não existir na instituição, considere a função equivalente. Se houver mais de um líder, considere a situação menos avançada. Se a pergunta não se aplicar à área, deixe-a em branco e registre o motivo.", "funcoes": [{"id": "diretor_superintendente", "nome": "Diretor ou superintendente"}, {"id": "gerente_coordenador", "nome": "Gerente ou coordenador"}, {"id": "analista_especialista", "nome": "Analista ou especialista"}], "dimensoes": [{"id": "organizacional", "nome": "Organizacional", "titulo": "Maturidade organizacional", "perguntas": [{"id": "O1", "texto": "Como a pessoa que lidera a Controladoria e o FP&A (Controller, superintendente ou diretor) se envolve na agenda de dados e análise da área?", "alternativas": ["Não participa do tema.", "Aprova projetos isolados, quando é acionada.", "Inclui a agenda no planejamento e no orçamento da área.", "Além de incluí-la no planejamento, acompanha pessoalmente as metas e os resultados.", "Além de planejar e acompanhar, usa as análises em suas próprias decisões e incentiva outras pessoas a usá-las."]}, {"id": "O2", "texto": "Até que alçada da Controladoria e do FP&A há responsabilidade formal pela agenda de dados e análise?", "alternativas": ["Não há responsável definido em nenhuma alçada.", "Analistas da equipe conduzem iniciativas sem atribuição formal.", "A coordenação responde formalmente pelas iniciativas da equipe.", "Além da coordenação, a gerência responde por prazos e metas da agenda.", "Além da coordenação e da gerência, a superintendência ou diretoria tem a agenda entre suas atribuições formais."]}, {"id": "O3", "texto": "Como as iniciativas de dados e análise da Controladoria e do FP&A são planejadas?", "alternativas": ["Surgem conforme a demanda, sem planejamento.", "Constam de uma lista de projetos, sem prazo nem recursos definidos.", "Têm prazo e recursos definidos no plano anual da área.", "Além de prazo e recursos, têm metas revistas ao longo do ano.", "Além de prazo, recursos e metas, seguem as prioridades do planejamento estratégico do banco."]}, {"id": "O4", "texto": "Como a Controladoria e o FP&A acompanham os ganhos de suas iniciativas de dados e análise? São exemplos de ganho as horas poupadas e os erros evitados.", "alternativas": ["Não acompanham.", "Há relatos informais de quem usa as soluções.", "Os ganhos são estimados e registrados.", "Além disso, são medidos em comparação com a situação anterior e comunicados à liderança.", "Além disso, orientam a escolha das próximas iniciativas."]}, {"id": "O5", "texto": "Qual é o nível de dedicação a dados e tecnologia na própria equipe da Controladoria e do FP&A? Não considere a área de tecnologia do banco.", "alternativas": ["Nenhum, pois tudo depende da área de tecnologia do banco.", "Pessoas da equipe atuam no tema em tempo parcial, junto com outras rotinas.", "Há uma pessoa com dedicação integral.", "Há um time com dedicação integral, de duas ou mais pessoas.", "Além do time com dedicação integral, há atuação em alinhamento com o time corporativo de tecnologia da informação."]}, {"id": "O6", "texto": "Com que frequência a diretoria do banco usa em suas decisões os painéis, as projeções e os modelos da Controladoria e do FP&A? Considere os últimos doze meses.", "alternativas": ["Nunca ou quase nunca.", "Raramente.", "Às vezes.", "Com frequência.", "Sempre ou quase sempre."]}, {"id": "O7", "texto": "Qual é a competência em dados mais avançada da equipe da Controladoria e do FP&A? Considere também se ela depende de uma só pessoa.", "alternativas": ["Uso de planilhas.", "Análise de dados, com consultas a bases e painéis.", "Engenharia de dados, com programação para automatizar rotinas.", "Ciência de dados, com modelos estatísticos ou preditivos.", "Ciência de dados, sem depender de uma única pessoa."]}, {"id": "O8", "texto": "Como é organizada a capacitação da equipe da Controladoria e do FP&A em dados e tecnologia?", "alternativas": ["Não há ações de capacitação.", "Há cursos esporádicos, sem ligação com as necessidades da área.", "Há um plano de capacitação baseado nas lacunas da equipe.", "Além do plano, há tempo de trabalho reservado para a capacitação.", "Além do plano e do tempo reservado, o aprendizado é aplicado em iniciativas da área."]}, {"id": "O9", "texto": "Como quem precisa das informações da Controladoria e do FP&A consegue acessá-las?", "alternativas": ["Precisa pedir à equipe a cada necessidade.", "Recebe relatórios ou painéis em datas definidas.", "Consulta painéis por autoatendimento, em ambientes separados.", "Consulta os painéis por autoatendimento, em um único ambiente.", "Além do ambiente único, encontra a definição, a origem e a data de atualização de cada métrica."]}, {"id": "O10", "texto": "Com que frequência se questiona, nas reuniões de resultado do banco, se os números da Controladoria e do FP&A estão corretos? Considere os últimos doze meses.", "alternativas": ["Sempre ou quase sempre.", "Com frequência.", "Às vezes.", "Raramente.", "Nunca ou quase nunca."]}]}, {"id": "infraestrutura", "nome": "Infraestrutura de dados", "titulo": "Maturidade da infraestrutura de dados", "perguntas": [{"id": "I1", "texto": "Que tipos de dados a Controladoria e o FP&A utilizam em suas análises?", "alternativas": ["Apenas planilhas e relatórios da própria área.", "Tabelas extraídas dos sistemas do banco.", "Tabelas dos sistemas do banco e de fontes externas.", "Além das tabelas, arquivos digitais padronizados, como XML.", "Além das tabelas e dos arquivos padronizados, textos e documentos."]}, {"id": "I2", "texto": "Como a equipe da Controladoria e do FP&A acessa os dados dos sistemas do banco?", "alternativas": ["Depende de arquivos enviados por outras áreas.", "Pede extrações à área de tecnologia.", "Acessa diretamente parte dos dados de que precisa.", "Acessa diretamente todos os dados de que precisa.", "Além do acesso direto, consulta um catálogo com a origem e a definição dos dados."]}, {"id": "I3", "texto": "Qual é o nível de integração entre as bases de dados de contabilidade, tributos, controladoria gerencial e FP&A?", "alternativas": ["Não há integração.", "Os dados são trocados por arquivos, quando necessário.", "As bases seguem os mesmos códigos e definições, alinhados ao plano contábil do Banco Central.", "Além dos códigos e definições comuns, as bases são conciliadas periodicamente, com trabalho manual.", "Além dos códigos e definições comuns, as bases são conciliadas periodicamente, de forma automatizada."]}, {"id": "I4", "texto": "Onde ficam guardados os dados que a Controladoria e o FP&A usam em suas análises? Considere a forma predominante.", "alternativas": ["Em planilhas e arquivos nos computadores da equipe.", "Em planilhas e arquivos em pastas compartilhadas.", "Em um banco de dados da área, sem engenharia de dados estruturada.", "Em um ambiente de dados corporativo, com engenharia de dados feita pela área de tecnologia do banco ou por unidade da própria Controladoria e FP&A.", "Além do ambiente corporativo com engenharia de dados, a área tem espaço próprio nele para análise e ciência de dados."]}, {"id": "I5", "texto": "Como são feitas as cargas de dados usadas pela Controladoria e pelo FP&A? Considere os dados usados no fechamento, no orçamento e nos relatórios à diretoria.", "alternativas": ["De forma manual, quando surge a necessidade.", "De forma manual, em datas definidas.", "De forma automática, para parte dos dados.", "De forma automática, para todos os dados principais.", "De forma automática, para todos os dados principais, com aviso à equipe em caso de falha."]}, {"id": "I6", "texto": "Como são identificados e tratados os erros nos dados que chegam à Controladoria e ao FP&A? Considere a forma predominante.", "alternativas": ["Quem recebe o relatório pronto percebe o erro.", "A equipe percebe o erro em conferência visual e ajusta o dado.", "A equipe segue um roteiro de conferência e ajusta o dado.", "Regras automáticas apontam o erro, e a equipe ajusta o dado.", "Regras automáticas apontam o erro, e a correção é feita no sistema de origem."]}, {"id": "I7", "texto": "Até onde é possível rastrear um número apresentado pela Controladoria e pelo FP&A? Considere os números realizados, e não as projeções.", "alternativas": ["Depende de quem elaborou o número.", "Até a planilha ou o relatório de onde ele saiu.", "Até a base de dados usada no cálculo.", "Até o saldo da conta contábil.", "Até o contrato ou o documento que formou o saldo."]}, {"id": "I8", "texto": "Em quanto tempo a Controladoria e o FP&A costumam atender a um pedido de dados fora da rotina, feito pela diretoria ou pelo Banco Central? Considere pedidos sobre dados que o banco já possui.", "alternativas": ["Em mais de uma semana.", "Em até uma semana.", "Em até três dias úteis.", "Até o dia útil seguinte.", "Até o dia útil seguinte, inclusive em períodos de fechamento ou de crise."]}, {"id": "I9", "texto": "Qual é o nível de automação dos lançamentos, das conciliações e dos fechamentos contábil, tributário e gerencial?", "alternativas": ["Quase tudo é manual.", "Os lançamentos recorrentes são automáticos.", "Os lançamentos recorrentes e uma pequena parte das conciliações são automáticos.", "Os lançamentos recorrentes e a maior parte das conciliações são automáticos.", "Os lançamentos, as conciliações e os três fechamentos são automáticos, com ação manual só em exceções."]}, {"id": "I10", "texto": "Qual é o maior nível de detalhe dos dados financeiros e de risco disponíveis para a Controladoria e o FP&A?", "alternativas": ["Apenas o total do banco, sem abertura por unidade ou segmento.", "Por unidade ou segmento.", "Por produto ou carteira de crédito.", "Por contrato.", "Por contrato, com histórico comparável de vários anos."]}]}, {"id": "analitica", "nome": "Analítica", "titulo": "Maturidade analítica", "perguntas": [{"id": "A1", "texto": "Qual é a forma mais avançada de análise usada de modo recorrente pela Controladoria e pelo FP&A?", "alternativas": ["Cálculos em planilhas.", "Relatórios e painéis.", "Modelos com regras definidas, que repetem o mesmo cálculo a cada período.", "Modelos estatísticos ou preditivos.", "Modelos estatísticos ou preditivos, com simulação de vários resultados possíveis."]}, {"id": "A2", "texto": "Quando o resultado do banco varia, até onde a Controladoria e o FP&A conseguem explicar a variação? Considere o que é feito de modo recorrente.", "alternativas": ["Informam quanto variou.", "Indicam as contas, os produtos ou as unidades que mais variaram.", "Além disso, separam o efeito do volume e o efeito das taxas.", "Além disso, separam o que veio de decisões do banco e o que veio do cenário econômico.", "Além disso, estimam o efeito dessas causas nos próximos resultados."]}, {"id": "A3", "texto": "Antes de analisar, a equipe da Controladoria e do FP&A define com clareza a pergunta a responder e escolhe a técnica de acordo com ela.", "alternativas": ["Discordo totalmente.", "Discordo.", "Neutro, nem concordo nem discordo.", "Concordo.", "Concordo totalmente."]}, {"id": "A4", "texto": "Até que ponto a Controladoria e o FP&A usam modelos estatísticos ou preditivos em suas rotinas? Considere rotinas como orçamento, projeções, provisões e apuração de tributos.", "alternativas": ["Não há modelos desse tipo.", "Há modelos em teste, ainda sem uso nas rotinas.", "Há modelos em uso em uma rotina.", "Há modelos em uso em várias rotinas.", "Há modelos em uso em várias rotinas, executados de forma automática nos sistemas do banco."]}, {"id": "A5", "texto": "Como a Controladoria e o FP&A acompanham o desempenho de suas projeções e de seus modelos?", "alternativas": ["Não acompanham.", "Comparam o projetado com o realizado apenas quando a diferença chama atenção.", "Comparam o projetado com o realizado em datas definidas.", "Além disso, investigam a causa das diferenças.", "Além disso, revisam as projeções e os modelos com base no que aprenderam."]}, {"id": "A6", "texto": "Como a Controladoria e o FP&A usam inteligência artificial em suas análises? Considere ferramentas como assistentes de texto e de código. Os modelos estatísticos ou preditivos são tratados na A4.", "alternativas": ["Não usam.", "Algumas pessoas usam por iniciativa própria.", "A equipe usa ferramentas autorizadas pelo banco em tarefas de apoio, como resumir textos e escrever códigos.", "Além disso, usa essas ferramentas para analisar dados da área, com conferência dos resultados.", "Além disso, o uso faz parte das rotinas da área, com regras definidas de conferência."]}, {"id": "A7", "texto": "Como os cenários de juros e de atividade econômica entram no orçamento e nas projeções do resultado? Considere indicadores como a Selic e o PIB.", "alternativas": ["Não são considerados.", "Entram em um cenário único.", "Entram em mais de um cenário, com efeito no resultado estimado pela experiência da equipe.", "Entram em mais de um cenário, com efeito no resultado estimado por modelos ou dados históricos.", "Além disso, os cenários e as projeções são atualizados ao longo do ano, quando a economia muda."]}, {"id": "A8", "texto": "Como a Controladoria e o FP&A constroem as projeções do resultado e do balanço? Considere as projeções feitas de modo recorrente.", "alternativas": ["Não projetam ou aplicam um percentual sobre os valores do período anterior.", "Usam premissas próprias para cada uma das principais linhas do resultado.", "Além disso, calculam a margem financeira a partir dos volumes e das taxas projetados.", "Além disso, projetam o balanço ligado ao resultado, de modo que uma mudança em um altera o outro, para três anos ou mais.", "Além disso, fazem essa projeção por segmento ou unidade de negócio."]}, {"id": "A9", "texto": "Como a Controladoria e o FP&A projetam o lucro tributável e os tributos sobre o lucro? Considere o IRPJ e a CSLL.", "alternativas": ["Não projetam.", "Aplicam um percentual fixo sobre o lucro projetado.", "Projetam o lucro tributável de um exercício, com as adições e exclusões relevantes.", "Além disso, conectam essa projeção ao orçamento corporativo e a estendem para mais de um exercício, com a realização dos ativos fiscais diferidos.", "Além disso, simulam o efeito tributário das decisões do banco antes que sejam tomadas."]}, {"id": "A10", "texto": "Como a Controladoria e o FP&A medem a rentabilidade de modo recorrente? O retorno ajustado ao risco pode seguir o método adotado pelo banco.", "alternativas": ["Apenas pelo ROE do banco como um todo.", "Além disso, por segmento ou unidade de negócio, sem ajuste ao risco.", "Além disso, pelo retorno ajustado ao risco do banco como um todo.", "Além disso, pelo retorno ajustado ao risco de cada segmento ou unidade de negócio.", "Além disso, pelo retorno ajustado ao risco de cada carteira de crédito."]}]}, {"id": "governanca", "nome": "Governança", "titulo": "Maturidade da governança", "perguntas": [{"id": "G1", "texto": "Qual é a situação da política de governança de dados na Controladoria e no FP&A? Considere as regras sobre qualidade, uso e proteção dos dados, inclusive as definidas para todo o banco.", "alternativas": ["Não há política nem regras definidas.", "Há regras informais, conhecidas por parte da equipe.", "Há uma política escrita e aprovada, divulgada à equipe.", "Além disso, a política é seguida nas rotinas da área.", "Além disso, o cumprimento é verificado e a política é revisada periodicamente."]}, {"id": "G2", "texto": "Como são definidas as métricas usadas pela Controladoria e pelo FP&A? Considere métricas como ROE, margem financeira e índice de eficiência.", "alternativas": ["Cada equipe calcula do seu jeito.", "Algumas métricas têm cálculo combinado entre as equipes, sem registro.", "Há um dicionário com as principais métricas.", "Há um dicionário com todas as métricas apresentadas à diretoria.", "Além disso, cada métrica tem um responsável, e as mudanças são aprovadas e registradas."]}, {"id": "G3", "texto": "Como são validados os modelos usados pela Controladoria e pelo FP&A? Considere também os modelos em planilha, como os de orçamento e de rentabilidade. A validação verifica os dados, os cálculos e se o resultado pode ser explicado.", "alternativas": ["Não são validados.", "Quem criou o modelo confere o próprio trabalho.", "Outra pessoa da equipe confere o modelo antes do uso.", "Uma equipe independente valida os principais modelos antes do uso.", "Além disso, os modelos são validados de novo periodicamente, com registro das versões."]}, {"id": "G4", "texto": "Quem responde pela qualidade dos dados usados pela Controladoria e pelo FP&A? Considere como dados principais os usados no fechamento, no orçamento e nos relatórios à diretoria e ao Banco Central.", "alternativas": ["Não há responsáveis definidos.", "A responsabilidade é vista como sendo só da área de tecnologia.", "Há responsáveis na própria área para parte dos dados.", "Há responsáveis na própria área para todos os dados principais, com atribuições formais.", "Além disso, eles participam de um grupo do banco que decide sobre a governança de dados."]}, {"id": "G5", "texto": "Como é controlado o acesso aos dados sigilosos usados pela Controladoria e pelo FP&A? Considere dados de clientes, dados de empregados e resultados ainda não divulgados, inclusive em planilhas e pastas da área.", "alternativas": ["Não há controle específico.", "O acesso é liberado caso a caso, sem critério definido.", "O acesso segue a função de cada pessoa.", "Além disso, os acessos são revistos periodicamente e retirados quando a pessoa muda de função.", "Além disso, as consultas são registradas e monitoradas."]}, {"id": "G6", "texto": "Na maioria das vezes, como os dados da Controladoria e do FP&A são protegidos contra alterações indevidas? Considere lançamentos, ajustes de fechamento, orçamento e relatórios.", "alternativas": ["Qualquer pessoa com acesso ao arquivo pode alterar os dados.", "Há uma combinação informal sobre quem pode alterar.", "Só pessoas autorizadas conseguem alterar.", "Além disso, fica registrado quem alterou, o que mudou e quando.", "Além disso, a alteração precisa da aprovação de outra pessoa."]}, {"id": "G7", "texto": "Na maioria das vezes, como são conferidas as informações antes do envio ao Banco Central? Considere as informações preparadas pela Controladoria e pelo FP&A.", "alternativas": ["Quem prepara a informação envia sem outra conferência.", "Outra pessoa confere, sem roteiro definido.", "A conferência segue um roteiro e inclui a conciliação com os números contábeis.", "Além disso, testes automáticos apontam erros antes do envio.", "Além disso, a causa de cada erro é registrada e acompanhada até a solução."]}, {"id": "G8", "texto": "Como são os controles internos da Controladoria e do FP&A? Considere as rotinas de fechamento contábil, tributário e gerencial e de orçamento. São exemplos de controle as conferências, as aprovações e as conciliações.", "alternativas": ["Dependem de cada pessoa, sem registro.", "Estão documentados para parte das rotinas.", "Estão documentados para todas as rotinas principais, com execução quase sempre manual.", "Estão documentados para todas as rotinas principais, com execução quase sempre automática.", "Além disso, são testados periodicamente, e as falhas encontradas são corrigidas."]}, {"id": "G9", "texto": "Na maioria das vezes, como são registradas e aprovadas as premissas do orçamento e as regras de rateio de custos e receitas? São exemplos de premissa a inflação, o crescimento das carteiras e o reajuste salarial. É exemplo de rateio a divisão das despesas administrativas entre os produtos.", "alternativas": ["Ficam com quem faz o cálculo, sem registro.", "São registradas em parte.", "São registradas por completo.", "Além disso, são discutidas com as áreas envolvidas e aprovadas antes do uso.", "Além disso, são revisadas periodicamente, com registro do que mudou e do motivo."]}, {"id": "G10", "texto": "Como são controlados os prazos do fechamento e das obrigações contábeis, tributárias e regulatórias? Considere os fechamentos contábil, tributário e gerencial e as entregas à Receita Federal e ao Banco Central.", "alternativas": ["Não há cronograma.", "Há cronograma para parte das atividades.", "Há cronograma para todas as atividades principais, com responsáveis e prazos.", "Além disso, o andamento é acompanhado, com aviso antes do vencimento.", "Além disso, as causas dos atrasos são analisadas para que não se repitam."]}]}]}</script>
+<script>
+"use strict";
+const Q = JSON.parse(document.getElementById("dados").textContent);
+const D = Q.dimensoes, N = D.length, CONFERENCIA = N + 1, RESULTADO = N + 2;
+const ESTAGIOS = ["Inicial", "Emergente", "Estabelecido", "Maduro", "Avançado"];
+const CORES = ["#E3E9EB", "#C5D2D6", "#A3B8BF", "#7E9BA5", "#5A7E8A"];
+const LIM_DIM = [7.5, 12.5, 17.5, 22.5], LIM_GERAL = [30, 50, 70, 90];
+const NA = 0;                                   // "Não se aplica à área"
+let etapa = 0, funcao = null, resp = {}, motivos = {};
+
+const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const num = x => x.toFixed(1).replace(".", ",").replace(",0", "");
+const estagio = (p, lim) => ESTAGIOS[lim.filter(x => Math.round(p * 1e9) / 1e9 >= x).length];
+
+// Dimensão = média das respostas x 5. "Não se aplica" fica fora da média.
+function calcular(r) {
+  const dims = D.map(d => {
+    const v = d.perguntas.map(p => r[p.id]).filter(x => x >= 1 && x <= 5);
+    const pontos = v.length ? 5 * v.reduce((a, b) => a + b, 0) / v.length : null;
+    return {nome: d.nome, pontos, estagio: pontos === null ? null : estagio(pontos, LIM_DIM), n: v.length};
+  });
+  const geral = dims.some(d => d.pontos === null) ? null : dims.reduce((a, d) => a + d.pontos, 0);
+  return {dims, geral, estagio: geral === null ? null : estagio(geral, LIM_GERAL)};
+}
+function pendencias(d) {
+  return {
+    resposta: d.perguntas.filter(p => resp[p.id] === undefined).map(p => p.id),
+    motivo: d.perguntas.filter(p => resp[p.id] === NA && !(motivos[p.id] || "").trim()).map(p => p.id)
+  };
+}
+const nomes = ["Início", ...D.map(d => d.nome), "Conferência", "Resultado"];
+const topo = () => `<div class="etapa">Etapa ${etapa + 1} de ${nomes.length} – ${esc(nomes[etapa])}</div>
+  <div class="trilho"><i style="width:${100 * etapa / RESULTADO}%"></i></div>`;
+const rodape = `<footer>Questionário do Apêndice A da tese de Lidiano de Jesus Santos (Fucape). Parte das perguntas é adaptada
+  do questionário de maturidade analítica do TDWI (2023). Instrumento ainda não validado. O resultado não serve para
+  comparar instituições.</footer>`;
+const opcao = (nome, valor, texto, marcada, classe = "") => `<label class="op ${classe}"><input type="radio"
+  name="${nome}" value="${valor}" ${marcada ? "checked" : ""}><span>${esc(texto)}</span></label>`;
+
+function inicio() {
+  const texto = Q.instrucoes.replace("deixe-a em branco e registre o motivo",
+    "marque “Não se aplica à área” e registre o motivo");
+  return `<h1 tabindex="-1">${esc(Q.titulo)}</h1><p>${esc(texto)}</p>
+    <p class="aviso">São 40 perguntas em quatro dimensões. Suas respostas não são gravadas nem enviadas. Elas ficam só
+    nesta página e se perdem quando você a fecha.</p>
+    <fieldset><legend>Função do respondente</legend>
+    <div>${Q.funcoes.map(f => opcao("funcao", f.id, f.nome, funcao === f.id)).join("")}</div></fieldset>
+    <div class="botoes"><button class="p" data-ir="1" id="comecar" ${funcao ? "" : "disabled"}>Começar</button></div>`;
+}
+const campoMotivo = id => `<label class="motivo">Por que a pergunta não se aplica?
+  <input data-motivo="${id}" maxlength="300" value="${esc(motivos[id] || "")}"></label>`;
+function dimensao(d) {
+  return `<h1 tabindex="-1">${esc(d.titulo)}</h1>` + d.perguntas.map(p => `<fieldset>
+    <legend>${p.id}. ${esc(p.texto)}</legend>
+    <div>${p.alternativas.map((a, i) => opcao(p.id, i + 1, `${i + 1} – ${a}`, resp[p.id] === i + 1)).join("")}
+    ${opcao(p.id, NA, "Não se aplica à área", resp[p.id] === NA, "na")}</div>
+    <div id="m_${p.id}">${resp[p.id] === NA ? campoMotivo(p.id) : ""}</div></fieldset>`).join("") +
+    `<div class="etapa" id="conta" aria-live="polite"></div>
+    <div class="botoes"><button data-ir="${etapa - 1}">Voltar</button>
+    <button class="p" data-ir="${etapa + 1}">Continuar</button></div>`;
+}
+function conferencia() {
+  let completo = !!funcao;
+  const linhas = D.map((d, i) => {
+    const f = pendencias(d), t = [];
+    if (f.resposta.length) t.push("sem resposta em " + f.resposta.join(", "));
+    if (f.motivo.length) t.push("falta o motivo em " + f.motivo.join(", "));
+    if (t.length) completo = false;
+    return `<div class="rev"><div><strong>${esc(d.nome)}</strong><br>
+      <span class="${t.length ? "falta" : ""}">${t.length ? t.join(" e ") : "completa"}</span></div>
+      <button data-ir="${i + 1}" aria-label="Rever ${esc(d.nome)}">Rever</button></div>`;
+  }).join("");
+  return `<h1 tabindex="-1">Conferência</h1>${linhas}
+    ${completo ? "" : "<p>Complete as perguntas pendentes para ver o resultado.</p>"}
+    <div class="botoes"><button data-ir="${N}">Voltar</button>
+    <button class="p" data-ir="${RESULTADO}" ${completo ? "" : "disabled"}>Ver o resultado</button></div>`;
+}
+function resultado() {
+  const r = calcular(resp), lim = [0, ...LIM_DIM, 25];
+  const faixas = ESTAGIOS.map((e, i) => `<i style="width:${4 * (lim[i + 1] - lim[i])}%;background:${CORES[i]}"></i>`).join("");
+  return `<h1 tabindex="-1">Resultado</h1>` +
+    (r.geral === null ? `<p class="aviso">A pontuação geral não foi calculada, porque uma dimensão não teve nenhuma
+      pergunta aplicável.</p>` : `<div class="geral"><div><span>Pontuação geral</span><strong>${num(r.geral)} de 100</strong></div>
+      <div><span>Estágio geral</span><strong>${r.estagio}</strong></div></div>`) +
+    r.dims.map(d => `<div class="dim"><p><strong>${esc(d.nome)}</strong>
+      <span>${d.pontos === null ? "sem pontuação" : `${num(d.pontos)} de 25 – ${d.estagio}`}</span></p>
+      <div class="barra" aria-hidden="true">${faixas}${d.pontos === null ? "" :
+        `<b class="ponto" style="left:${4 * d.pontos}%"></b>`}</div></div>`).join("") +
+    `<ul class="legenda">${ESTAGIOS.map((e, i) => `<li><i style="background:${CORES[i]}"></i>${e}</li>`).join("")}</ul>
+    <p>A pontuação geral resume o resultado, mas a leitura principal é por dimensão, porque o total pode esconder
+    diferenças entre elas. Discuta o resultado com os gestores da área, com apoio da matriz do Quadro 2 do Artigo 4.</p>
+    <div class="botoes"><button data-ir="${CONFERENCIA}">Rever respostas</button>
+    <button id="imprimir">Imprimir ou salvar em PDF</button><button id="novo">Responder de novo</button></div>`;
+}
+function contar() {
+  const c = document.getElementById("conta");
+  if (!c) return;
+  const d = D[etapa - 1];
+  c.textContent = `${d.perguntas.length - pendencias(d).resposta.length} de ${d.perguntas.length} perguntas respondidas nesta dimensão`;
+}
+const tela = document.getElementById("tela");
+function mostrar(focar = true) {
+  tela.innerHTML = topo() + (etapa === 0 ? inicio() : etapa <= N ? dimensao(D[etapa - 1])
+    : etapa === CONFERENCIA ? conferencia() : resultado()) + rodape;
+  contar();
+  window.scrollTo(0, 0);
+  if (focar) tela.querySelector("h1").focus({preventScroll: true});
+}
+tela.addEventListener("change", e => {
+  const x = e.target;
+  if (x.type !== "radio") return;
+  if (x.name === "funcao") { funcao = x.value; document.getElementById("comecar").disabled = false; return; }
+  resp[x.name] = Number(x.value);
+  if (resp[x.name] !== NA) delete motivos[x.name];
+  document.getElementById("m_" + x.name).innerHTML = resp[x.name] === NA ? campoMotivo(x.name) : "";
+  contar();
+});
+tela.addEventListener("input", e => { if (e.target.dataset.motivo) motivos[e.target.dataset.motivo] = e.target.value; });
+tela.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "imprimir") return window.print();
+  if (b.id === "novo") { etapa = 0; funcao = null; resp = {}; motivos = {}; return mostrar(); }
+  etapa = Number(b.dataset.ir);
+  mostrar();
+});
+window.addEventListener("beforeunload", e => { if (Object.keys(resp).length && etapa !== RESULTADO) e.preventDefault(); });
+mostrar(false);
+</script>
+</body>
+</html>

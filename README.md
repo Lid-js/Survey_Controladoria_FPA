@@ -3,7 +3,15 @@
 Versão on-line do questionário do Apêndice A da tese, para áreas de Controladoria e FP&A de instituições
 financeiras. São 40 perguntas em quatro dimensões, com resultado imediato.
 
-## Como rodar
+## Duas versões
+
+- **Página HTML (`index.html`):** abre no navegador, sem instalar nada. As respostas não são gravadas nem enviadas.
+  Publicada pelo GitHub Pages em https://lid-js.github.io/Survey_Controladoria_FPA/
+- **Aplicativo em Python (`app.py`):** pode gravar as respostas em um banco local. As instruções estão abaixo.
+
+As duas usam as mesmas perguntas e a mesma pontuação.
+
+## Como rodar o aplicativo
 
 Precisa do Python 3.10 ou mais novo. No Windows, dentro da pasta do projeto:
 
@@ -25,6 +33,7 @@ Windows: `set QUESTIONARIO_GRAVAR=1`.
 |---|---|
 | `app.py` | Páginas do questionário e do resultado |
 | `perguntas.json` | Perguntas, alternativas e instruções. Para mudar um texto, edite aqui e aumente a `versao` |
+| `modelo.html` e `gerar_html.py` | Geram o `index.html`. Rode `python gerar_html.py` depois de mudar o `perguntas.json` |
 | `modelos.py` | Regras de validação de uma resposta |
 | `pontuacao.py` | Pontuação e estágios |
 | `banco.py` | Grava e lê as respostas em `dados/respostas.db` (SQLite) |
