@@ -95,8 +95,7 @@ function inicio() {
   const texto = Q.instrucoes.replace("deixe-a em branco e registre o motivo",
     "marque “Não se aplica à área” e registre o motivo");
   return `<h1 tabindex="-1">${esc(Q.titulo)}</h1><p>${esc(texto)}</p>
-    <p class="aviso">São 40 perguntas em quatro dimensões. Suas respostas não são gravadas nem enviadas. Elas ficam só
-    nesta página e se perdem quando você a fecha.</p>
+    <p class="aviso">São 40 perguntas em quatro dimensões. As respostas não são gravadas nem enviadas.</p>
     <fieldset><legend>Função do respondente</legend>
     <div>${Q.funcoes.map(f => opcao("funcao", f.id, f.nome, funcao === f.id)).join("")}</div></fieldset>
     <div class="botoes"><button class="p" data-ir="1" id="comecar" ${funcao ? "" : "disabled"}>Começar</button></div>`;
