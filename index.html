@@ -43,7 +43,6 @@ button:disabled{background:var(--fundo);border-color:var(--linha);color:#6B787E;
 .ponto{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--marca);border:2px solid #fff;transform:translate(-50%,-50%)}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;margin:0 0 24px;padding:0;list-style:none}
 .legenda i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px}
-footer{color:var(--suave);font-size:.86rem;border-top:1px solid var(--linha);margin-top:34px;padding-top:14px}
 .barra i,.ponto,.legenda i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 @media print{.botoes{display:none}main{padding:0}}
 </style>
@@ -85,9 +84,6 @@ function pendencias(d) {
 const nomes = ["Início", ...D.map(d => d.nome), "Conferência", "Resultado"];
 const topo = () => `<div class="etapa">Etapa ${etapa + 1} de ${nomes.length} – ${esc(nomes[etapa])}</div>
   <div class="trilho"><i style="width:${100 * etapa / RESULTADO}%"></i></div>`;
-const rodape = `<footer>Questionário do Apêndice A da tese de Lidiano de Jesus Santos (Fucape). Parte das perguntas é adaptada
-  do questionário de maturidade analítica do TDWI (2023). Instrumento ainda não validado. O resultado não serve para
-  comparar instituições.</footer>`;
 const opcao = (nome, valor, texto, marcada, classe = "") => `<label class="op ${classe}"><input type="radio"
   name="${nome}" value="${valor}" ${marcada ? "checked" : ""}><span>${esc(texto)}</span></label>`;
 
@@ -154,7 +150,7 @@ function contar() {
 const tela = document.getElementById("tela");
 function mostrar(focar = true) {
   tela.innerHTML = topo() + (etapa === 0 ? inicio() : etapa <= N ? dimensao(D[etapa - 1])
-    : etapa === CONFERENCIA ? conferencia() : resultado()) + rodape;
+    : etapa === CONFERENCIA ? conferencia() : resultado());
   contar();
   window.scrollTo(0, 0);
   if (focar) tela.querySelector("h1").focus({preventScroll: true});
